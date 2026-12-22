@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Barberos | THE OTRO LEVEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+        <span class="brand-name">THE OTRO LEVEL</span>
+      </a>
+      <div id="barbero-sesion-bar" class="barber-portal-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">Volver al sitio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:2rem;">
+    <section id="vista-login-barbero" class="card login-box">
+      <span class="section-kicker">Acceso privado</span>
+      <h2 id="titulo-auth">Portal de barberos</h2>
+      <p id="subtitulo-auth">Inicia sesión para gestionar tus citas, horarios y perfil.</p>
+
+      <form id="form-auth-barbero">
+        <div class="field">
+          <label for="login-barbero-select">Barbero</label>
+          <select id="login-barbero-select" required></select>
+        </div>
+
+        <div class="field">
+          <label id="label-password-principal" for="login-password">Contraseña</label>
+          <input type="password" id="login-password" placeholder="Ingresa tu contraseña" required />
+        </div>
+
+        <div class="field" id="campo-confirmar-pass" style="display: none;">
+          <label for="login-password-confirm">Confirmar nueva contraseña</label>
+          <input type="password" id="login-password-confirm" placeholder="Repite tu contraseña" />
+        </div>
+
+        <button type="submit" id="btn-submit-auth" class="btn btn-primary btn-full">Entrar</button>
+        <div id="mensaje-auth" class="form-msg"></div>
+      </form>
+    </section>
+
+    <section id="vista-panel-barbero" style="display: none;">
+      <div id="contenedor-panel-activo"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">THE OTRO LEVEL</div>
+      <div class="footer-copy">Portal privado de barberos</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/panel-barberos.js"></script>
+</body>
+</html>

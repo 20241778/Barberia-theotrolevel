@@ -1,0 +1,9 @@
+package com.otrolevel.barberia;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface BarberoRepository extends JpaRepository<Barbero, Long> {
+    Optional<Barbero> findBySlug(String slug);
+}

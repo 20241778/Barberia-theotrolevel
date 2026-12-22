@@ -1,0 +1,93 @@
+﻿const DEFAULT_PERFILES_BARBEROS = [
+ {
+    id: 1,
+    slug: "angel-daniel-bp",
+    nombre: "Angel Daniel DP",
+    iniciales: "AD",
+    rol: "Barbero Profesional",
+    whatsapp: "18094494455",
+    whatsappUrl: "https://wa.me/18094494455?s=p",
+    instagramUrl: "https://www.instagram.com/theotrolevelbarbershop?knvt=eGk0Ymc4d3IwbDUx",
+    telefonoVisible: "809-449-4455",
+    bio: "Especialista en degradados limpios, transiciones marcadas con precisión y perfilado de barba con navaja. Cuida cada detalle para lograr un acabado prolijo y duradero.",
+    especialidades: ["Corte Completo", "Blowout Fade", "Navaja & Barba", "Diseños Adicionales"],
+   servicios: [
+  { nombre: "Corte Completo", desc: "Corte completo con acabado limpio y detalle profesional.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/angel-daniel-bp-1.jpg" },
+  { nombre: "Mid Fade", desc: "Degradado limpio con transición marcada y acabado a navaja.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/angel-daniel-bp-2.jpg" },
+  { nombre: "Low Fade", desc: "Degradado bajo pegado al contorno con transición suave.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/angel-daniel-bp-3.jpg" },
+  { nombre: "Blowout", desc: "Degradado con volumen en la parte superior y contornos limpios.", duracion: "45 min", precio: "RD$ 550", img: "/catalogo/angel-daniel-bp-4.jpg" },
+  { nombre: "Fade Taper", desc: "Degradado en patillas y nuca manteniendo el largo superior.", duracion: "40 min", precio: "RD$ 450", img: "/catalogo/angel-daniel-bp-5.jpg" },
+  { nombre: "Cerquillo y Barba", desc: "Perfilado de cerquillo y arreglo completo de barba con navaja.", duracion: "30 min", precio: "RD$ 350", img: "/catalogo/angel-daniel-bp-6.jpg" },
+  { nombre: "Cerquillo", desc: "Marcado y limpieza de frente y contornos.", duracion: "15 min", precio: "RD$ 150", img: "/catalogo/angel-daniel-bp-7.jpg" },
+  { nombre: "Cejas", desc: "Limpieza y perfilado definido de cejas.", duracion: "15 min", precio: "RD$ 150", img: "/catalogo/angel-daniel-bp-8.jpg" },
+  { nombre: "Diseños Adicionales", desc: "Diseños o líneas extra personalizadas en el corte.", duracion: "20 min", precio: "RD$ 200", img: "/catalogo/angel-daniel-bp-9.jpg" },
+  { nombre: "Diseños Complejos", desc: "Diseños o líneas extra personalizadas en el corte.", duracion: "25 min", precio: "RD$ 300", img: "/catalogo/angel-daniel-bp-10.jpg" }
+]
+  },
+  {
+    id: 2,
+    slug: "juanfry-buret",
+    nombre: "Juanfry Buret",
+    iniciales: "JB",
+    rol: "Barbero Profesional",
+    whatsapp: "18098183224",
+    whatsappUrl: "https://wa.me/message/EJ55GMPZHFPVG1",
+    instagramUrl: "https://www.instagram.com/juanfryrd?evlk=anMxMzVzNG5nbGsx",
+    telefonoVisible: "809-818-3224",
+    bio: "Enfocado en taper fade, cortes clásicos y estilo urbano con atención cercana y puntualidad. Ideal si buscas un acabado equilibrado, natural y fácil de mantener.",
+    especialidades: ["Blow Out", "Mid Fade", "Corte Completo", "Diseños adicionales"],
+    servicios: [
+  { nombre: "Corte Completo", desc: "Corte completo con acabado limpio y detalle profesional.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/juanfry-buret-1.jpeg" },
+  { nombre: "Blow Out", desc: "Degradado con volumen en la parte superior y contornos limpios.", duracion: "45 min", precio: "RD$ 550", img: "/catalogo/juanfry-buret-2.jpeg" },
+  { nombre: "Mid Fade", desc: "Degradado a media altura con transición suave y prolija.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/juanfry-buret-3.jpeg" },
+  { nombre: "High Fade", desc: "Degradado alto con contraste marcado y acabado limpio.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/juanfry-buret-4.jpeg" },
+  { nombre: "Taper Fade", desc: "Degradado limpio con transición definida y acabado a navaja.", duracion: "45 min", precio: "RD$ 500", img: "/catalogo/juanfry-buret-5.jpeg" },
+  { nombre: "Barba y Cerquillo", desc: "Arreglo de barba y perfilado de cerquillo con navaja.", duracion: "30 min", precio: "RD$ 350", img: "/catalogo/juanfry-buret-6.jpeg" },
+  { nombre: "Cerquillo", desc: "Marcado y limpieza de frente y contornos.", duracion: "15 min", precio: "RD$ 150", img: "/catalogo/juanfry-buret-7.jpeg" },
+  { nombre: "Diseños Sencillos", desc: "Limpieza y perfilado definido de cejas.", duracion: "15 min", precio: "RD$ 150", img: "/catalogo/juanfry-buret-8.jpeg" },
+  { nombre: "Diseños Adicionales", desc: "Diseños o líneas extra personalizadas en el corte.", duracion: "20 min", precio: "RD$ 200", img: "/catalogo/juanfry-buret-9.jpeg" },
+  { nombre: "Diseños Complejos", desc: "Diseños o líneas extra personalizadas en el corte.", duracion: "40 min", precio: "RD$ 450", img: "/catalogo/juanfry-buret-10.jpeg" }
+]
+  }
+];
+let PERFILES_BARBEROS = JSON.parse(JSON.stringify(DEFAULT_PERFILES_BARBEROS));
+
+function _iniciales(nombre) {
+  return String(nombre || '').trim().split(/\s+/).slice(0,2).map(p => p[0] || '').join('').toUpperCase() || 'BR';
+}
+function _telVisible(v) {
+  const d = String(v || '').replace(/\D/g,'');
+  if (d.length === 10) return `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+  if (d.length === 11 && d.startsWith('1')) return `${d.slice(1,4)}-${d.slice(4,7)}-${d.slice(7)}`;
+  return v || '';
+}
+function _waUrl(whatsapp) {
+  const d = String(whatsapp || '').replace(/\D/g,'');
+  return d ? `https://wa.me/${d}` : '';
+}
+async function sincronizarBarberosDesdeApi() {
+  if (!window.API || typeof API.fetchBarberos !== 'function') return;
+  try {
+    const remotos = await API.fetchBarberos();
+    if (!Array.isArray(remotos) || !remotos.length) return;
+    PERFILES_BARBEROS = remotos.map(r => {
+      const local = DEFAULT_PERFILES_BARBEROS.find(d => d.slug === r.slug) || {};
+      const tel = r.telefonoWhatsapp || local.whatsapp || '';
+      return {
+        ...local,
+        id: r.id,
+        slug: r.slug,
+        nombre: r.nombre || local.nombre || r.slug,
+        iniciales: _iniciales(r.nombre || local.nombre),
+        rol: r.especialidad || local.rol || 'Barbero Profesional',
+        whatsapp: String(tel).replace(/\D/g,''),
+        whatsappUrl: local.whatsappUrl && local.whatsapp ? local.whatsappUrl : _waUrl(tel),
+        instagramUrl: r.instagramUrl || local.instagramUrl || '',
+        telefonoVisible: _telVisible(tel),
+        bio: local.bio || `Barbero profesional en THE OTRO LEVEL.`,
+        especialidades: local.especialidades || [r.especialidad || 'Barbería'],
+        servicios: local.servicios || []
+      };
+    });
+  } catch (_) { /* fallback local */ }
+}

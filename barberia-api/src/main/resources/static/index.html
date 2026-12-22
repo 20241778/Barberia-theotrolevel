@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE OTRO LEVEL | Barberia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="clientes">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-left">THE OTRO LEVEL <span class="topbar-dot"></span> Barberia profesional</span>
+      <span class="status-pill">Agenda abierta · Reserva en linea</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand" data-vista="inicio">
+        <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+        <span class="brand-name">THE OTRO LEVEL</span>
+      </a>
+      <nav class="nav-links" id="nav-principal">
+        <a href="#inicio" class="nav-btn active" data-vista="inicio">Inicio</a>
+        <a href="#servicios" class="nav-btn" data-vista="servicios">Servicios</a>
+        <a href="#catalogo" class="nav-btn" data-vista="catalogo">Catálogo</a>
+        <a href="#agendar" class="nav-btn nav-cta" data-vista="agendar">Reservar cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="vista-inicio" class="vista activa">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-kicker"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/></svg> Tu imagen, en manos de profesionales</div>
+          <h1 class="hero-title">Mas que un corte,<br><span class="hero-title-accent">tu mejor version.</span></h1>
+          <p class="hero-desc">
+            Reserva con <strong>Angel Daniel DP</strong> o <strong>Juanfry Buret</strong> en segundos.
+            Elige tu servicio, mira horarios disponibles y confirma tu cita sin llamadas.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-ir-vista="agendar">Reservar mi turno</button>
+            <button type="button" class="btn btn-secondary" data-ir-vista="servicios">Ver servicios</button>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item"><span class="trust-num">2</span><span class="trust-label">Barberos expertos</span></div>
+            <div class="trust-item"><span class="trust-num">100%</span><span class="trust-label">Atencion personalizada</span></div>
+            <div class="trust-item"><span class="trust-num">Online</span><span class="trust-label">Reserva al instante</span></div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-card">
+            <div class="panel-eyebrow"><span class="title-icon" aria-hidden="true">&#9201;</span> Horarios de atencion</div>
+            <div class="schedule-list">
+              <div class="schedule-row"><span class="schedule-day">Lunes a Viernes</span><span class="schedule-time">10:00 AM - 9:00 PM</span></div>
+              <div class="schedule-row"><span class="schedule-day">Sabado y Domingo</span><span class="schedule-time">9:00 AM - 10:00 PM</span></div>
+            </div>
+            <div class="panel-divider"></div>
+            <p class="panel-note">Turnos organizados para respetar tu tiempo. Llega, sientate y sal con el look que quieres.</p>
+            <button type="button" class="btn btn-primary btn-full" data-ir-vista="agendar">Ver horas disponibles</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="seccion-barberos" class="block-section">
+        <div class="section-header">
+          <span class="section-kicker">Nuestro equipo</span>
+          <h2><span class="title-icon" aria-hidden="true">&#9874;</span> Elige tu barbero</h2>
+          <p>Conoce su perfil, escribeles por WhatsApp o agenda directo con quien prefieras.</p>
+        </div>
+        <div id="barberos-detalle-grid" class="grid-2"></div>
+      </div>
+
+      <div id="seccion-sobre-nosotros" class="block-section">
+        <div class="section-header section-header-left">
+          <div>
+            <span class="section-kicker">Sobre nosotros</span>
+            <h2><span class="title-icon" aria-hidden="true">&#9986;</span> Detalle, higiene y estilo en cada servicio</h2>
+          </div>
+          <p class="section-lead">En THE OTRO LEVEL combinamos tecnica, buen trato y puntualidad para que cada visita valga la pena.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card feature-card">
+            <div class="feature-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/></svg>
+            </div>
+            <h3>Cortes con precisión</h3>
+            <p>Agenda organizada y tecnica limpia para que tu turno se respete y salgas impecable.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v4a2 2 0 0 0 2 2h1v2H6a3 3 0 0 1-3-3V7z"/><path d="M14 7h4l3 3v2h-5V7z"/><path d="M7 17h10"/></svg>
+            </div>
+            <h3>Maquinas y detalle</h3>
+            <p>Degradados limpios, lineas precisas y herramientas listas para un acabado pro.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-2 2-6-6z"/><path d="M3 21l6-6"/><path d="m11 8 5 5"/></svg>
+            </div>
+            <h3>Perfilado a tu medida</h3>
+            <p>Te escuchamos y perfilamos tu look segun tu estilo, rostro y rutina diaria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-servicios" class="vista">
+      <div class="section-header">
+        <span class="section-kicker">Servicios</span>
+        <h2><span class="title-icon" aria-hidden="true">&#9986;</span> Lo que hacemos mejor</h2>
+        <p>Cada barbero ofrece sus servicios. Elige uno y reserva en el momento.</p>
+      </div>
+      <div id="servicios-por-barbero-grid" class="grid-2"></div>
+    </section>
+
+    <section id="vista-catalogo" class="vista">
+      <div class="section-header">
+        <span class="section-kicker">Catálogo</span>
+        <h2><span class="title-icon" aria-hidden="true">&#9733;</span> Inspiracion para tu proximo corte</h2>
+        <p>Explora trabajos y estilos por barbero.</p>
+      </div>
+      <div class="catalogo-poster">
+        <div class="catalogo-poster-header">
+          <span class="catalogo-line"></span>
+          <h2>Catálogo de cortes</h2>
+          <span class="catalogo-line"></span>
+        </div>
+        <div id="catalogoGrid" class="catalogo-barberos-stack"></div>
+        <div class="catalogo-poster-footer">
+          <span class="catalogo-line"></span>
+          <small>THE OTRO LEVEL</small>
+          <span class="catalogo-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-agendar" class="vista">
+      <div class="section-header section-header-left booking-header">
+        <div>
+          <span class="section-kicker">Reserva en linea</span>
+          <h2><span class="title-icon" aria-hidden="true">&#9998;</span> Agenda tu cita</h2>
+          <p id="subtitulo-agenda" class="section-lead">Elige barbero, servicio y horario disponible en pocos pasos.</p>
+        </div>
+        <div id="filtro-barberos-chips" class="chips-row"></div>
+      </div>
+
+      <div class="booking-layout">
+        <div class="card form-card booking-form-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title"><span class="title-icon" aria-hidden="true">&#9986;</span> Detalles de la reserva</h3>
+              <p class="card-sub">Completa los datos y confirma tu turno.</p>
+            </div>
+            <span class="step-badge">Paso a paso</span>
+          </div>
+
+          <form id="form-agendar">
+            <div class="form-block">
+              <div class="form-block-title"><span class="step-num">1</span> Servicio</div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="select-barbero">Barbero</label>
+                  <select id="select-barbero" required></select>
+                </div>
+                <div class="field">
+                  <label for="select-servicio">Servicio deseado</label>
+                  <select id="select-servicio" required></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="form-block-title"><span class="step-num">2</span> Fecha y hora</div>
+              <div class="field">
+                <label for="input-fecha">Selecciona el dia</label>
+                <div class="date-toolbar">
+                  <div class="date-quick">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-fecha-hoy">Hoy</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-fecha-manana">Mañana</button>
+                  </div>
+                  <input type="date" id="input-fecha" required />
+                </div>
+                <div id="fecha-legible" class="fecha-legible"></div>
+              </div>
+              <div class="field">
+                <label>Horarios disponibles</label>
+                <div id="grilla-horas" class="slots-grid"></div>
+                <input type="hidden" id="input-hora-seleccionada" required />
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="form-block-title"><span class="step-num">3</span> Tus datos</div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="input-cliente">Nombre completo</label>
+                  <input type="text" id="input-cliente" placeholder="Ej. Diego Burgos" maxlength="80" required />
+                </div>
+                <div class="field">
+                  <label for="input-telefono">Telefono / WhatsApp</label>
+                  <input type="tel" id="input-telefono" placeholder="Ej. 8095551234" inputmode="numeric" maxlength="10" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Confirmar cita</button>
+            <div id="comprobante-cita" class="comprobante-cita" hidden></div>
+            <div id="mensaje-form" class="form-msg"></div>
+          </form>
+        </div>
+
+        <div class="booking-side">
+          <div class="card info-card">
+            <h3 class="card-title"><span class="title-icon" aria-hidden="true">&#9889;</span> Reserva facil y rapida</h3>
+            <ul class="check-list">
+              <li><span class="check">✓</span><span>Elige el horario que mejor te quede.</span></li>
+              <li><span class="check">✓</span><span>Sin llamadas ni mensajes de espera.</span></li>
+              <li><span class="check">✓</span><span>Confirmacion inmediata de tu turno.</span></li>
+            </ul>
+          </div>
+
+          <div class="card form-card" id="bloque-consulta-cita">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title"><span class="title-icon" aria-hidden="true">&#128269;</span> Consulta tu cita</h3>
+                <p class="card-sub">Revisa el estado de tus reservas con tu telefono.</p>
+              </div>
+            </div>
+            <form id="form-consultar-cita" class="consulta-form">
+              <div class="field">
+                <label for="input-consulta-telefono">Telefono / WhatsApp</label>
+                <input type="text" id="input-consulta-telefono" placeholder="Ej. 8095551234" required />
+              </div>
+              <button type="submit" class="btn btn-secondary btn-full">Buscar mi cita</button>
+            </form>
+            <div id="mensaje-consulta-cita" class="form-msg"></div>
+            <div id="resultado-consulta-cita" class="consulta-resultados"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">THE OTRO LEVEL</div>
+      <div class="footer-copy">Barberia profesional · Angel Daniel DP &amp; Juanfry Buret</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

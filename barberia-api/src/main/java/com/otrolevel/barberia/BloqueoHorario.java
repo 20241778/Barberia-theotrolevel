@@ -1,0 +1,27 @@
+package com.otrolevel.barberia;
+import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+@Entity
+@Table(name = "bloqueos_horario")
+public class BloqueoHorario {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name="barbero_id", nullable=false)
+    private Long barberoId;
+    @Column(nullable=false)
+    private LocalDate fecha;
+    @Column(name="hora_inicio")
+    private LocalTime horaInicio;
+    @Column(name="hora_fin")
+    private LocalTime horaFin;
+    @Column(length=200)
+    private String motivo;
+    public BloqueoHorario() {}
+    public Long getId() { return id; } public void setId(Long id) { this.id = id; }
+    public Long getBarberoId() { return barberoId; } public void setBarberoId(Long barberoId) { this.barberoId = barberoId; }
+    public LocalDate getFecha() { return fecha; } public void setFecha(LocalDate fecha) { this.fecha = fecha; }
+    public LocalTime getHoraInicio() { return horaInicio; } public void setHoraInicio(LocalTime horaInicio) { this.horaInicio = horaInicio; }
+    public LocalTime getHoraFin() { return horaFin; } public void setHoraFin(LocalTime horaFin) { this.horaFin = horaFin; }
+    public String getMotivo() { return motivo; } public void setMotivo(String motivo) { this.motivo = motivo; }
+}

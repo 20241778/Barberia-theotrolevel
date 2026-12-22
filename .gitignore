@@ -1,0 +1,6 @@
+/barberia-api/target/
+target/
+.env
+*.log
+.DS_Store
+Thumbs.db

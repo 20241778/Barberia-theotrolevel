@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | THE OTRO LEVEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-login-view" class="admin-login-wrap">
+    <div class="admin-login-card card">
+      <div class="admin-login-brand">
+        <span class="brand-mark brand-mark-red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+        <div>
+          <div class="brand-name">THE OTRO LEVEL</div>
+          <div class="admin-badge">ADMIN</div>
+        </div>
+      </div>
+      <h1 class="admin-login-title">Panel Administrativo</h1>
+      <p class="admin-login-sub">Acceso exclusivo para administración.</p>
+      <form id="admin-login-form" class="admin-login-form">
+        <div class="field">
+          <label for="admin-user">Usuario</label>
+          <input id="admin-user" type="text" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="admin-pass">Contraseña</label>
+          <input id="admin-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar al panel</button>
+        <div id="admin-login-msg" class="form-msg"></div>
+      </form>
+      <a class="admin-back-link" href="index.html">Volver al sitio</a>
+    </div>
+  </div>
+
+  <div id="admin-app" class="admin-shell" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <span class="brand-mark brand-mark-red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg></span>
+        <div>
+          <div class="admin-brand-name">THE OTRO LEVEL</div>
+          <div class="admin-badge">ADMIN</div>
+        </div>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item" data-view="resumen"><span class="admin-nav-dot"></span>Resumen</button>
+        <button class="admin-nav-item active" data-view="barberos"><span class="admin-nav-dot"></span>Barberos</button>
+        <button class="admin-nav-item" data-view="catalogo"><span class="admin-nav-dot"></span>Catálogo y Redes</button>
+        <button class="admin-nav-item" data-view="servicios"><span class="admin-nav-dot"></span>Servicios y Precios</button>
+        <button class="admin-nav-item" data-view="horarios"><span class="admin-nav-dot"></span>Horarios</button>
+        <button class="admin-nav-item" data-view="auditoria"><span class="admin-nav-dot"></span>Auditoría</button>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <button id="admin-logout" class="admin-logout-btn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p class="admin-kicker">Administración</p>
+          <h2 id="admin-title" class="admin-title">Gestión de Barberos</h2>
+        </div>
+        <div class="admin-topbar-actions">
+          <div class="admin-search-wrap">
+            <input id="admin-search" class="admin-search" type="search" placeholder="Buscar barbero..." />
+          </div>
+          <button id="btn-nuevo-barbero" class="btn btn-primary admin-add-btn">+ Agregar Barbero</button>
+          <div class="admin-profile">
+            <div class="admin-profile-avatar" id="admin-avatar">A</div>
+            <div class="admin-profile-meta">
+              <div class="admin-profile-name" id="admin-name">Admin</div>
+              <div class="admin-profile-role">Administrador</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="admin-view-resumen" class="admin-view" style="display:none;">
+        <div class="admin-kpis">
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Barberos Activos</div><div class="admin-kpi-value" id="kpi-activos">0</div><div class="admin-kpi-note">En la barbería</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Citas de Hoy</div><div class="admin-kpi-value" id="kpi-hoy">0</div><div class="admin-kpi-note">Total combinado</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Pendientes</div><div class="admin-kpi-value" id="kpi-pendientes">0</div><div class="admin-kpi-note">Hoy pendientes</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Completadas</div><div class="admin-kpi-value" id="kpi-completadas">0</div><div class="admin-kpi-note">Hoy completadas</div></div>
+        </div>
+        <div class="admin-panel-card">
+          <div class="admin-panel-head">
+            <div>
+              <h3 class="admin-panel-title">Resumen operativo</h3>
+              <p class="admin-panel-sub">Vista rápida del estado global de la barbería (datos reales de SQL Server).</p>
+            </div>
+            <button id="btn-refrescar-resumen" class="btn btn-secondary btn-sm">Actualizar</button>
+          </div>
+          <div class="admin-summary-grid">
+            <div class="admin-summary-item"><span class="admin-summary-label">Módulo activo</span><span class="admin-summary-value">Barberos</span></div>
+            <div class="admin-summary-item"><span class="admin-summary-label">Fuente</span><span class="admin-summary-value">OtroLevelBarberiaDB</span></div>
+            <div class="admin-summary-item"><span class="admin-summary-label">Estado API</span><span class="admin-summary-value" id="admin-api-status">Conectado</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-view-barberos" class="admin-view">
+        <div class="admin-kpis">
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Barberos Activos</div><div class="admin-kpi-value" id="kpi-activos-2">0</div><div class="admin-kpi-note">En la barbería</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Citas de Hoy</div><div class="admin-kpi-value" id="kpi-hoy-2">0</div><div class="admin-kpi-note">Total combinado</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Pendientes</div><div class="admin-kpi-value" id="kpi-pendientes-2">0</div><div class="admin-kpi-note">Hoy pendientes</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Completadas</div><div class="admin-kpi-value" id="kpi-completadas-2">0</div><div class="admin-kpi-note">Hoy completadas</div></div>
+        </div>
+
+        <div class="admin-panel-card">
+          <div class="admin-panel-head">
+            <div>
+              <h3 class="admin-panel-title">Lista de Barberos</h3>
+              <p class="admin-panel-sub">Gestiona cuentas, estado y datos públicos de contacto.</p>
+            </div>
+            <div class="admin-tabs">
+              <button class="admin-tab active" data-filter="todos">Todos</button>
+              <button class="admin-tab" data-filter="activos">Activos</button>
+              <button class="admin-tab" data-filter="inactivos">Inactivos</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Barbero</th>
+                  <th>WhatsApp</th>
+                  <th>Instagram</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-barberos-tbody">
+                <tr><td colspan="5" class="admin-empty">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-view-catalogo" class="admin-view" style="display:none;">
+        <div class="admin-panel-card" style="margin-bottom:16px;">
+          <div class="admin-panel-head">
+            <div><h3 class="admin-panel-title">Redes por barbero</h3><p class="admin-panel-sub">Edita WhatsApp e Instagram. Se refleja en index y en el comprobante (wa.me).</p></div>
+            <button id="btn-refrescar-redes" class="btn btn-secondary btn-sm">Actualizar</button>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Barbero</th><th>WhatsApp</th><th>Instagram</th><th>Acción</th></tr></thead><tbody id="admin-redes-tbody"><tr><td colspan="4" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-panel-card">
+          <div class="admin-panel-head">
+            <div><h3 class="admin-panel-title">Catálogo de cortes</h3><p class="admin-panel-sub">Cambia nombre y foto del corte (se guarda en /static/catalogo y se sincroniza a target).</p></div>
+            <div class="admin-filters-inline">
+              <select id="catalogo-barbero-filter" class="admin-search" style="width:240px;"></select>
+              <button id="btn-refrescar-catalogo" class="btn btn-secondary btn-sm">Actualizar</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Foto</th><th>Corte</th><th>Barbero</th><th>Orden</th><th>Acciones</th></tr></thead><tbody id="admin-catalogo-tbody"><tr><td colspan="5" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="admin-view-servicios" class="admin-view" style="display:none;">
+        <div class="admin-panel-card">
+          <div class="admin-panel-head">
+            <div><h3 class="admin-panel-title">Servicios y Precios</h3><p class="admin-panel-sub">CRUD de servicios por barbero (nombre, precio, duración, activo). Persiste en SQL Server.</p></div>
+            <div class="admin-filters-inline">
+              <select id="servicio-barbero-filter" class="admin-search" style="width:240px;"></select>
+              <button id="btn-nuevo-servicio" class="btn btn-primary btn-sm">+ Servicio</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Servicio</th><th>Barbero</th><th>Precio</th><th>Duración</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="admin-servicios-tbody"><tr><td colspan="6" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="admin-view-horarios" class="admin-view" style="display:none;">
+        <div class="admin-panel-card" style="margin-bottom:16px;">
+          <div class="admin-panel-head">
+            <div><h3 class="admin-panel-title">Horarios por barbero</h3><p class="admin-panel-sub">Define días laborables y rango horario. Se usa para validar disponibilidad al agendar.</p></div>
+            <div class="admin-filters-inline">
+              <select id="horario-barbero-filter" class="admin-search" style="width:240px;"></select>
+              <button id="btn-refrescar-horarios" class="btn btn-secondary btn-sm">Actualizar</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Barbero</th><th>Día</th><th>Inicio</th><th>Fin</th><th>Activo</th><th>Acción</th></tr></thead><tbody id="admin-horarios-tbody"><tr><td colspan="6" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-panel-card">
+          <div class="admin-panel-head">
+            <div><h3 class="admin-panel-title">Bloqueos por fecha</h3><p class="admin-panel-sub">Bloquea un día completo o un rango de horas para un barbero.</p></div>
+          </div>
+          <div style="padding:16px 20px; border-bottom:1px solid #232938;">
+            <form id="form-bloqueo" class="admin-inline-form">
+              <select id="bloqueo-barbero" class="admin-search" required></select>
+              <input id="bloqueo-fecha" class="admin-search" type="date" required />
+              <input id="bloqueo-inicio" class="admin-search" type="time" />
+              <input id="bloqueo-fin" class="admin-search" type="time" />
+              <input id="bloqueo-motivo" class="admin-search" type="text" placeholder="Motivo (opcional)" maxlength="200" />
+              <button class="btn btn-primary btn-sm" type="submit">Agregar bloqueo</button>
+            </form>
+            <div id="bloqueo-msg" class="form-msg" style="margin-top:8px;"></div>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Barbero</th><th>Fecha</th><th>Rango</th><th>Motivo</th><th>Acción</th></tr></thead><tbody id="admin-bloqueos-tbody"><tr><td colspan="5" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="admin-view-auditoria" class="admin-view" style="display:none;">
+        <div class="admin-kpis" style="margin-bottom:16px;">
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Ingresos últimos 30 días</div><div class="admin-kpi-value" id="kpi-ingresos-30">RD$ 0</div><div class="admin-kpi-note" id="kpi-ingresos-30-note">Citas completadas: 0</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Ingresos del día</div><div class="admin-kpi-value" id="kpi-ingresos-dia">RD$ 0</div><div class="admin-kpi-note" id="kpi-ingresos-dia-note">Selecciona una fecha</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Citas completadas (día)</div><div class="admin-kpi-value" id="kpi-citas-dia">0</div><div class="admin-kpi-note">Según fecha seleccionada</div></div>
+          <div class="admin-kpi-card"><div class="admin-kpi-label">Filtro de fecha</div><div style="margin-top:8px;"><input id="ingresos-fecha" type="date" class="admin-search" style="width:100%;max-width:220px;" /></div><div class="admin-kpi-note">Consulta por día</div></div>
+        </div>
+        <div class="admin-panel-card" style="margin-bottom:16px;">
+          <div class="admin-panel-head"><div><h3 class="admin-panel-title">Desglose del día por barbero</h3><p class="admin-panel-sub">Citas completadas/facturadas en la fecha seleccionada.</p></div><button id="btn-refrescar-ingresos" class="btn btn-secondary btn-sm">Actualizar</button></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Barbero</th><th>Citas completadas</th><th>Total</th></tr></thead><tbody id="admin-ingresos-tbody"><tr><td colspan="3" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-panel-card">
+          <div class="admin-panel-head"><div><h3 class="admin-panel-title">Registro de acciones administrativas</h3><p class="admin-panel-sub">Quién hizo qué y cuándo.</p></div><button id="btn-refrescar-auditoria" class="btn btn-secondary btn-sm">Actualizar</button></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Fecha/Hora</th><th>Actor</th><th>Acción</th><th>Entidad</th><th>Detalle</th></tr></thead><tbody id="admin-auditoria-tbody"><tr><td colspan="5" class="admin-empty">Cargando...</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="admin-modal" class="admin-modal" aria-hidden="true">
+    <div class="admin-modal-backdrop" id="admin-modal-backdrop"></div>
+    <div class="admin-modal-panel" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="admin-modal-head">
+        <div>
+          <p class="admin-kicker" id="admin-modal-kicker">Barbero</p>
+          <h3 class="admin-modal-title" id="admin-modal-title">Modal</h3>
+        </div>
+        <button type="button" class="admin-modal-close" id="admin-modal-close">×</button>
+      </div>
+      <div id="admin-modal-body" class="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
