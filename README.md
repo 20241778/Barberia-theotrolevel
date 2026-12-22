@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Barbería - Otro Level
 
 Proyecto full-stack simple para gestión de citas de barbería.
@@ -59,3 +60,7 @@ El login se valida en el backend con Spring Security + BCrypt. Cada cita nueva g
 - El frontend usa `static/js/api.js` (`window.API`) para todas las llamadas al backend.
 - Notas internas y días no laborables se guardan en `localStorage` del navegador.
 - `target/` es output de build y no debe versionarse.
+=======
+# Barberia-theotrolevel
+Programa para generar citas online 
+>>>>>>> 783ac0d41c622134dd2ea2a130be1bd64e7767a7
