@@ -26,7 +26,7 @@ Configura antes de compilar o ejecutar:
 
 ```powershell
 $env:DB_USERNAME = 'barberia_app'
-$env:DB_PASSWORD = 'BarberiaApp2026!'
+$env:DB_PASSWORD = '********!'
 ```
 
 `DB_URL` es opcional; por defecto apunta a `localhost\SQLEXPRESS` / `OtroLevelBarberiaDB`.
@@ -46,8 +46,8 @@ cd barberia-api
 ```
 
 ## Accesos de barberos
-- `angel-daniel-bp` / `angel2026`
-- `juanfry-buret` / `juanfry2026`
+- `angel-daniel-bp` / `*****`
+- `juanfry-buret` / `*****`
 
 El login se valida en el backend con Spring Security + BCrypt. Cada cita nueva genera un código de 6 dígitos para consultarla por teléfono desde el portal público.
 
